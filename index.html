@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#47b9fc">
+<title>Outline City</title>
+<meta name="description" content="Find the hidden items on white 3D city maps. Spin, zoom, match three, and paint the whole map in colour.">
+<meta property="og:title" content="Outline City">
+<meta property="og:description" content="Find the hidden items on white 3D city maps. Spin, zoom, match three, and paint the whole map in colour.">
+<meta property="og:image" content="https://chrisli328.github.io/outline-city/share-wide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chrisli328.github.io/outline-city/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<script>
+(function(){var a=document,l=0,w=["badge","btn-mint","card","chip","clock","panel","pill","round","slot","tray","well"],f=function(e,t){setTimeout(t,400*(e+1))},g=function(e){return new Promise(function(t){f(e,t)})},s=window.fetch;s&&(window.fetch=function(e,t){var n=typeof Request<"u"&&e instanceof Request,o=n?e.url:String(e);if(/^(data|blob):/.test(o))return s.apply(window,arguments);var i=function(r){var c=r?o+(o.indexOf("?")<0?"?":"&")+"r="+r:o,p=n?s.call(window,r?new Request(c,e):e,t):s.call(window,c,t);return p.then(function(u){return u.ok||r>=4||u.status>=400&&u.status<500&&u.status!==408&&u.status!==429?u:g(r).then(function(){return i(r+1)})},function(u){var v=t&&t.signal||n&&e.signal;if(r>=4||v&&v.aborted)throw u;return g(r).then(function(){return i(r+1)})})};return i(0)}),w.forEach(function(e){(function t(n){var o=new Image;o.onload=function(){n&&a.documentElement.style.setProperty("--u-"+e,"url(uiA/"+e+".png?r="+n+")")},o.onerror=function(){n<4&&f(n,function(){t(n+1)})},o.src="uiA/"+e+".png"+(n?"?r="+n:"")})(0)}),(function e(t){window.FontFace&&new FontFace("Lilita One","url(fonts/LilitaOne-Regular.ttf"+(t?"?r="+t:"")+")").load().then(function(n){a.fonts.add(n)},function(){t<4&&f(t,function(){e(t+1)})})})(0),a.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="LINK"&&t.rel==="stylesheet"){var n=+(t.dataset.r||0),o=t.getAttribute("href").split("?")[0];return n>=4?void 0:f(n,function(){var c=t.cloneNode();c.dataset.r=n+1,c.href=o+"?r="+(n+1),t.parentNode.replaceChild(c,t)})}if(!(!t||t.tagName!=="IMG"||!t.getAttribute("src"))){var i=+(t.dataset.r||0),r=t.getAttribute("src").split("?")[0];i>=4||/^(data|blob):/.test(r)||f(i,function(){t.getAttribute("src").split("?")[0]===r&&(t.dataset.r=i+1,t.src=r+"?r="+(i+1))})}},!0);function d(){var e=a.createElement("script");e.type="module",e.src="js/game.js"+(l?"?r="+l:""),e.onerror=function(){if(e.remove(),++l<5)return f(l,d);var t=a.getElementById("loadText");t&&(t.textContent="Tap to try again",t.parentNode.onclick=function(){location.reload()})},a.body.appendChild(e)}a.readyState==="loading"?a.addEventListener("DOMContentLoaded",d):d()})();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div class="sky"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+
+  <section id="game" class="screen off intro">
+    <header id="top">
+      <div id="bar">
+        <div id="lvl">LEVEL 1</div>
+        <div id="time">03:00</div>
+        <button id="gem" aria-label="Hint"><img src="uiA/gem.png" alt=""><b id="gemN">3</b></button>
+      </div>
+      <div id="cards"></div>
+    </header>
+    <main id="play">
+      <canvas id="gl"></canvas>
+      <div id="hint">
+        <img class="h-arc" src="uiA/arc.png" alt="">
+        <img class="h-arc2" src="uiA/arc.png" alt="">
+        <img class="h-rotL" src="uiA/rotate.png" alt="">
+        <img class="h-rotR" src="uiA/rotate.png" alt="">
+        <img class="h-vs" src="uiA/vscroll.png" alt="">
+      </div>
+      <div id="hand"><img src="uiA/hand.png" alt=""></div>
+      <div id="banner"></div>
+      <div id="toast"></div>
+    </main>
+    <footer id="tray">
+      <div id="trayFrame"></div>
+      <div id="slots"><i class="slot"></i><i class="slot"></i><i class="slot"></i><i class="slot"></i><i class="slot"></i><i class="slot"></i><i class="slot"></i></div>
+    </footer>
+  </section>
+
+  <section id="route" class="screen off">
+    <header class="rbar">
+      <div class="rtitle">MAPS</div>
+      <div class="rgem"><img src="uiA/gem.png" alt=""><b id="rgemN">3</b></div>
+    </header>
+    <div id="rlist"></div>
+  </section>
+
+  <canvas id="fx"></canvas>
+  <div id="fly"></div>
+
+  <div id="result" class="overlay off">
+    <div class="panel">
+      <div class="phead"></div>
+      <div class="pbody"></div>
+      <div class="pbtns"></div>
+    </div>
+  </div>
+
+  <div id="loading">
+    <div id="loadText">Loading</div>
+    <div id="loadBar"><div id="loadFill"></div></div>
+  </div>
+</div>
+</body>
+</html>
